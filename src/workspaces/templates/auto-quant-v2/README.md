@@ -20,10 +20,14 @@ conversation, Inbox, market-data tools, and optional UTA access around the
 desk. It does not reproduce AutoQuant's Project, Study, Session, Run, Report,
 or Dossier lifecycle.
 
-The default supported source is AutoQuant V2 `v0.9.34` at commit
-`52d63148d826e6c35d48c3167d95a4cc7a4eb6c4`, the first pinned release whose
-generic v1 managed Studio command is directly runnable from a prepared source
-Workspace under an ordinary supervisor PATH. The exact upstream source is
+The default supported source is AutoQuant V3
+(`https://github.com/2233admin/Auto-Quant-V3.git`) `v3.0.0-1617ae7` at commit
+`1617ae7e369fad2c54700a77630a77c2d1690919` (V3 `main`, `aq 3.0.0`). V3's
+history contains every earlier V2 pin, so `v0.9.34` at
+`52d63148d826e6c35d48c3167d95a4cc7a4eb6c4` (the first release whose generic v1
+managed Studio command is directly runnable from a prepared source Workspace
+under an ordinary supervisor PATH) and older releases stay selectable from the
+same repository. The exact upstream source is
 recorded in `.alice/harness-source.json`; the Workspace itself starts a fresh
 research branch at that commit while retaining AutoQuant's upstream history and
 `origin` remote for later Coding Agent-managed fetches and merges.
