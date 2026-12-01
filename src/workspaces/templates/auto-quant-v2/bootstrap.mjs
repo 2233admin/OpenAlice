@@ -54,7 +54,17 @@ if (override && existsSync(join(override, '.git'))) {
     await git(['clone', '--quiet', repository, mirror], dirname(mirror))
   } else {
     console.error(`[auto-quant-v2] refreshing approved release refs in ${mirror}`)
-    await git(['fetch', '--quiet', '--tags', '--prune', 'origin'], mirror)
+    // The approved repository can change between template versions. A mirror
+    // cloned from the previous one keeps its tags, which would clobber or hide
+    // the new repository's; the commit check below still guards every tag.
+    const current = (await git(['remote', 'get-url', 'origin'], mirror)).stdout.trim()
+    const moved = current !== repository
+    if (moved) await git(['remote', 'set-url', 'origin', repository], mirror)
+    await git([
+      'fetch', '--quiet', '--tags', '--prune',
+      ...(moved ? ['--prune-tags', '--force'] : []),
+      'origin',
+    ], mirror)
   }
   source = mirror
 }
