@@ -6,7 +6,7 @@ involves understanding what's in them and what can be read/written/leaked.
 ## Critical paths (when auth lands)
 
 | Path | Contents | Sensitivity |
-|---|---|---|
+| --- | --- | --- |
 | `data/config/auth.json` | argon2 hash of admin token + metadata | **Critical** — token recovery / replay |
 | `data/config/sessions.json` | active session list | **High** — session hijacking surface |
 | `data/control/restart-uta.flag` | timestamp triggering UTA restart | **Medium** — DoS UTA via repeated touch |
@@ -17,7 +17,7 @@ auth implementation. `restart-uta.flag` already exists.
 ## Already-present paths (pre-auth)
 
 | Path | Contents | Sensitivity |
-|---|---|---|
+| --- | --- | --- |
 | `data/config/accounts.json` | broker UTA configs — **including API keys & secrets** | **Critical** — direct broker theft |
 | `data/config/ai-provider-manager.json` | AI provider keys (Claude/OpenAI/Anthropic) | **High** — credential theft |
 | `data/config/connectors.json` | Telegram bot token + allowed chat IDs | **High** — bot impersonation |

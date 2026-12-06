@@ -60,7 +60,7 @@ function redactUrl(url: string): string {
 /** Extract a short description from a caught value, for chaining into error text. */
 function describeCause(err: unknown): string {
   if (err instanceof Error) {
-    const parts = [err.name !== 'Error' ? err.name : '', err.message].filter(Boolean)
+    const parts = [err.name === 'Error' ? '' : err.name, err.message].filter(Boolean)
     return parts.join(': ')
   }
   if (typeof err === 'string') return err

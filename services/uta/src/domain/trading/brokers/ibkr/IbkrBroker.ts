@@ -341,7 +341,7 @@ export class IbkrBroker implements IBroker {
       contract: o.contract,
       order: o.order,
       orderState: o.orderState,
-      avgFillPrice: rawAvg != null ? String(rawAvg) : undefined,
+      avgFillPrice: rawAvg == null ? undefined : String(rawAvg),
     }
   }
 
@@ -371,8 +371,8 @@ export class IbkrBroker implements IBroker {
       bid: String(snap.bid ?? 0),
       ask: String(snap.ask ?? 0),
       volume: String(snap.volume ?? 0),
-      high: snap.high != null ? String(snap.high) : undefined,
-      low: snap.low != null ? String(snap.low) : undefined,
+      high: snap.high == null ? undefined : String(snap.high),
+      low: snap.low == null ? undefined : String(snap.low),
       timestamp: snap.lastTimestamp ? new Date(snap.lastTimestamp * 1000) : new Date(),
     }
   }

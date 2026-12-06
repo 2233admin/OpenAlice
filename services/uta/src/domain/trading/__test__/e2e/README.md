@@ -13,7 +13,7 @@ Tests run sequentially (`fileParallelism: false`) because broker APIs are shared
 ## File Naming
 
 | Pattern | Level | Example |
-|---------|-------|---------|
+| --------- | ------- | --------- |
 | `{broker}.e2e.spec.ts` | Broker API | `alpaca-paper`, `ibkr-paper` — calls `broker.placeOrder()` directly |
 | `uta-{broker}.e2e.spec.ts` | UTA (Trading-as-Git) | `uta-alpaca`, `uta-ibkr` — uses `stagePlaceOrder → commit → push` |
 | `uta-lifecycle.e2e.spec.ts` | UTA + MockBroker | Pure in-memory, no external deps |
@@ -62,6 +62,7 @@ Check `broker.getMarketClock().isOpen` in `beforeAll`, skip fill group via `befo
 ## Setup
 
 `setup.ts` provides a lazy singleton `getTestAccounts()` that:
+
 1. Reads `accounts.json`
 2. Filters for paper/sandbox accounts only via `isPaper()`:
    - Alpaca: `paper === true`

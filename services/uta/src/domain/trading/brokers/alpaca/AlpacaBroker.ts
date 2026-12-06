@@ -387,7 +387,7 @@ export class AlpacaBroker implements IBroker {
         totalCashValue: new Decimal(account.cash).toString(),
         unrealizedPnL: unrealizedPnL.toString(),
         buyingPower: new Decimal(account.buying_power).toString(),
-        dayTradesRemaining: account.daytrade_count != null ? Math.max(0, 3 - account.daytrade_count) : undefined,
+        dayTradesRemaining: account.daytrade_count == null ? undefined : Math.max(0, 3 - account.daytrade_count),
       }
     } catch (err) {
       throw BrokerError.from(err)

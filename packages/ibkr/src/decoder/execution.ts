@@ -254,9 +254,9 @@ export function applyExecutionHandlers(decoder: Decoder): void {
     report.currency = proto.currency ?? ''
     report.realizedPNL = proto.realizedPNL ?? 0.0
     report.yield_ = proto.bondYield ?? 0.0
-    report.yieldRedemptionDate = proto.yieldRedemptionDate !== undefined
-      ? parseInt(proto.yieldRedemptionDate, 10)
-      : 0
+    report.yieldRedemptionDate = proto.yieldRedemptionDate === undefined
+      ? 0
+      : parseInt(proto.yieldRedemptionDate, 10)
 
     d.wrapper.commissionAndFeesReport(report)
   })

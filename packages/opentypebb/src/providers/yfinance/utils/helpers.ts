@@ -239,7 +239,7 @@ export async function getHistoricalData(
       low: q.low ?? null,
       close: q.close ?? null,
       volume: q.volume ?? null,
-      ...(q.adjclose != null ? { adj_close: q.adjclose } : {}),
+      ...(q.adjclose == null ? {} : { adj_close: q.adjclose }),
     })
   }
 

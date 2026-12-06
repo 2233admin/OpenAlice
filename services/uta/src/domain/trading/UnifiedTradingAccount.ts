@@ -396,7 +396,7 @@ export class UnifiedTradingAccount {
     return this.git.add({
       action: 'closePosition',
       contract,
-      quantity: params.qty != null ? new Decimal(String(params.qty)) : undefined,
+      quantity: params.qty == null ? undefined : new Decimal(String(params.qty)),
     })
   }
 

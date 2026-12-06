@@ -417,8 +417,8 @@ function processRealTimeBarMsgProtoBuf(d: Decoder, buf: Buffer): void {
   const high = proto.high ?? 0.0
   const low = proto.low ?? 0.0
   const close = proto.close ?? 0.0
-  const volume = proto.volume !== undefined ? new Decimal(proto.volume) : UNSET_DECIMAL
-  const wap = proto.WAP !== undefined ? new Decimal(proto.WAP) : UNSET_DECIMAL
+  const volume = proto.volume === undefined ? UNSET_DECIMAL : new Decimal(proto.volume)
+  const wap = proto.WAP === undefined ? UNSET_DECIMAL : new Decimal(proto.WAP)
   const count = proto.count ?? 0
 
   d.wrapper.realtimeBar(reqId, time, open_, high, low, close, volume, wap, count)

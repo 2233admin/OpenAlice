@@ -54,7 +54,7 @@ Understanding which channel we use (and don't use) is critical for debugging pri
 All times in US/Eastern (ET):
 
 | Session | Hours (ET) | Hours (UTC+8) | Venue |
-|---------|-----------|---------------|-------|
+| --------- | ----------- | --------------- | ------- |
 | Pre-market | 04:00 - 09:30 | 16:00 - 21:30 | ECN (ARCA, BATS) |
 | Regular | 09:30 - 16:00 | 21:30 - 04:00+1 | NYSE, NASDAQ |
 | After-hours | 16:00 - 20:00 | 04:00 - 08:00 | ECN |
@@ -75,6 +75,7 @@ The `@traderalice/ibkr` Connection class is a Node port of Python's `Connection`
 **Python behavior**: `recvMsg()` catches `socket.error` inline → calls `self.disconnect()` → reader thread exits naturally. No error propagation.
 
 **Our adaptation** (`packages/ibkr/src/connection.ts`): Socket `error` events call `this.disconnect()` directly (matching Python). The `disconnect()` method:
+
 1. Sets `this.socket = null` first (prevents double cleanup)
 2. Calls `socket.destroy()`
 3. Calls `wrapper.connectionClosed()`

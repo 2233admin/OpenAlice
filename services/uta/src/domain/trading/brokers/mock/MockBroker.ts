@@ -267,7 +267,7 @@ export class MockBroker implements IBroker {
     const orderId = `mock-ord-${this._nextOrderId++}`
     const isMarket = order.orderType === 'MKT'
     const side = order.action.toUpperCase()
-    const qty = !order.totalQuantity.equals(UNSET_DECIMAL) ? order.totalQuantity : new Decimal(0)
+    const qty = order.totalQuantity.equals(UNSET_DECIMAL) ? new Decimal(0) : order.totalQuantity
 
     if (isMarket) {
       const price = this._markPriceFor(contract) ?? new Decimal(100)
@@ -525,18 +525,18 @@ export class MockBroker implements IBroker {
       throw new Error(`MockBroker[${this.id}]: fillOrder — ${orderId} not pending`)
     }
 
-    const fillQty = opts.qty != null
-      ? (opts.qty instanceof Decimal ? opts.qty : new Decimal(opts.qty))
-      : internal.order.totalQuantity
+    const fillQty = opts.qty == null
+      ? internal.order.totalQuantity
+      : (opts.qty instanceof Decimal ? opts.qty : new Decimal(opts.qty))
     if (fillQty.lte(0)) throw new Error('fillOrder: qty must be positive')
     if (fillQty.gt(internal.order.totalQuantity)) {
       throw new Error('fillOrder: qty exceeds order totalQuantity')
     }
 
-    const price = opts.price != null
-      ? (opts.price instanceof Decimal ? opts.price : new Decimal(opts.price))
-      : (this._markPriceFor(internal.contract)
-        ?? (!internal.order.lmtPrice.equals(UNSET_DECIMAL) ? internal.order.lmtPrice : new Decimal(100)))
+    const price = opts.price == null
+      ? (this._markPriceFor(internal.contract)
+        ?? (internal.order.lmtPrice.equals(UNSET_DECIMAL) ? new Decimal(100) : internal.order.lmtPrice))
+      : (opts.price instanceof Decimal ? opts.price : new Decimal(opts.price))
 
     const side = internal.order.action.toUpperCase()
     this._applyFill(internal.contract, side, fillQty, price)
@@ -661,7 +661,11 @@ export class MockBroker implements IBroker {
 
     const existing = this._positions.get(params.nativeKey)
 
-    if (!existing) {
+    if (existing) {
+      this._applyFill(existing.contract, params.side, qty, price)
+      const after = this._positions.get(params.nativeKey)
+      if (after) after.avgCostSource = 'wallet'
+    } else {
       // No existing position → opening. BUY opens long, SELL opens short.
       // externalTrade models the user manually trading on the exchange app,
       // where opening a short (covered call's call leg, naked put, perp
@@ -675,10 +679,6 @@ export class MockBroker implements IBroker {
         avgCost: price,
         avgCostSource: 'wallet',
       })
-    } else {
-      this._applyFill(existing.contract, params.side, qty, price)
-      const after = this._positions.get(params.nativeKey)
-      if (after) after.avgCostSource = 'wallet'
     }
 
     const positionForMult = this._positions.get(params.nativeKey)
@@ -710,7 +710,7 @@ export class MockBroker implements IBroker {
         avgCost: p.avgCost.toString(),
         avgCostSource: p.avgCostSource,
         expiry: p.contract.lastTradeDateOrContractMonth || undefined,
-        strike: p.contract.strike !== UNSET_DOUBLE ? p.contract.strike : undefined,
+        strike: p.contract.strike === UNSET_DOUBLE ? undefined : p.contract.strike,
         right: p.contract.right || undefined,
         multiplier: p.contract.multiplier || undefined,
       })),
@@ -723,8 +723,8 @@ export class MockBroker implements IBroker {
           action: o.order.action,
           orderType: o.order.orderType,
           totalQuantity: o.order.totalQuantity.toString(),
-          lmtPrice: !o.order.lmtPrice.equals(UNSET_DECIMAL) ? o.order.lmtPrice.toString() : undefined,
-          auxPrice: !o.order.auxPrice.equals(UNSET_DECIMAL) ? o.order.auxPrice.toString() : undefined,
+          lmtPrice: o.order.lmtPrice.equals(UNSET_DECIMAL) ? undefined : o.order.lmtPrice.toString(),
+          auxPrice: o.order.auxPrice.equals(UNSET_DECIMAL) ? undefined : o.order.auxPrice.toString(),
         })),
     }
   }
@@ -749,8 +749,8 @@ export class MockBroker implements IBroker {
       const order = internal.order
       const side = order.action.toUpperCase()
       const type = order.orderType
-      const lmt = !order.lmtPrice.equals(UNSET_DECIMAL) ? order.lmtPrice : null
-      const aux = !order.auxPrice.equals(UNSET_DECIMAL) ? order.auxPrice : null
+      const lmt = order.lmtPrice.equals(UNSET_DECIMAL) ? null : order.lmtPrice
+      const aux = order.auxPrice.equals(UNSET_DECIMAL) ? null : order.auxPrice
 
       let triggered = false
       if (type === 'LMT' && lmt) {

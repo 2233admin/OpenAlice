@@ -54,17 +54,15 @@ export class QueryExecutor {
 
       for (const c of provider.credentials) {
         const v = creds[c]
-        if (!v) {
-          if (requireCredentials) {
+        if (v) {
+          filtered[c] = v
+        } else if (requireCredentials) {
             const website = provider.website ?? ''
             const extraMsg = website ? ` Check ${website} to get it.` : ''
             throw new OpenBBError(
               `Missing credential '${c}'.${extraMsg}`,
             )
           }
-        } else {
-          filtered[c] = v
-        }
       }
     }
 

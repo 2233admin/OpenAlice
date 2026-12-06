@@ -116,10 +116,10 @@ async function restartUTA() {
     }
     utaChild = spawnUTA()
     const ready = await waitForUTA()
-    if (!ready) {
-      console.error('[guardian/prod] UTA did not come back up after restart')
-    } else {
+    if (ready) {
       console.log('[guardian/prod] UTA back online')
+    } else {
+      console.error('[guardian/prod] UTA did not come back up after restart')
     }
   } finally {
     restartingUTA = false

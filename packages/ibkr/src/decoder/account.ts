@@ -143,7 +143,7 @@ export function applyAccountHandlers(decoder: Decoder): void {
     if (!proto.contract) return
     const contract = decodeContractProto(proto.contract)
 
-    const position = proto.position !== undefined ? new Decimal(proto.position) : UNSET_DECIMAL
+    const position = proto.position === undefined ? UNSET_DECIMAL : new Decimal(proto.position)
     const marketPrice = String(proto.marketPrice ?? 0)
     const marketValue = String(proto.marketValue ?? 0)
     const averageCost = String(proto.averageCost ?? 0)
@@ -248,7 +248,7 @@ export function applyAccountHandlers(decoder: Decoder): void {
     if (!proto.contract) return
     const contract = decodeContractProto(proto.contract)
 
-    const position = proto.position !== undefined ? new Decimal(proto.position) : UNSET_DECIMAL
+    const position = proto.position === undefined ? UNSET_DECIMAL : new Decimal(proto.position)
     const avgCost = proto.avgCost ?? 0
     const account = proto.account ?? ''
 
@@ -351,7 +351,7 @@ export function applyAccountHandlers(decoder: Decoder): void {
     if (!proto.contract) return
     const contract = decodeContractProto(proto.contract)
 
-    const position = proto.position !== undefined ? new Decimal(proto.position) : UNSET_DECIMAL
+    const position = proto.position === undefined ? UNSET_DECIMAL : new Decimal(proto.position)
     const avgCost = proto.avgCost ?? 0
 
     d.wrapper.positionMulti(reqId, account, modelCode, contract, position, avgCost)
@@ -477,7 +477,7 @@ export function applyAccountHandlers(decoder: Decoder): void {
   decoder.registerProto(IN.PNL_SINGLE, (d, buf) => {
     const proto = PnLSingleProto.decode(buf)
     const reqId = proto.reqId ?? NO_VALID_ID
-    const pos = proto.position !== undefined ? new Decimal(proto.position) : UNSET_DECIMAL
+    const pos = proto.position === undefined ? UNSET_DECIMAL : new Decimal(proto.position)
     const dailyPnL = proto.dailyPnL ?? UNSET_DOUBLE
     const unrealizedPnL = proto.unrealizedPnL ?? UNSET_DOUBLE
     const realizedPnL = proto.realizedPnL ?? UNSET_DOUBLE

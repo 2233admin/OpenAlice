@@ -60,7 +60,7 @@ The registry enforces this at declare time.
 ## Reference files (keep open when working on this area)
 
 | Concern | File |
-|---|---|
+| --- | --- |
 | Event metadata + schemas | [src/core/agent-event.ts](../src/core/agent-event.ts) |
 | Listener grammar (EventTypeSet, EmitSignature, ListenerContext) | [src/core/listener.ts](../src/core/listener.ts) |
 | Producer types | [src/core/producer.ts](../src/core/producer.ts) |
@@ -132,7 +132,7 @@ append the subscribed event and assert downstream events appeared.
 ### Subscribe / emit grammar cheatsheet
 
 | Form | Meaning | Flow rendering |
-|---|---|---|
+| --- | --- | --- |
 | `subscribes: 'cron.fire'` | Single type | Concrete edge from left-column node |
 | `subscribes: ['cron.fire', 'task.requested'] as const` | Enumerated tuple | N concrete edges |
 | `subscribes: '*'` | All events | Left-side aura (no edges) |
@@ -188,16 +188,20 @@ This is the step that's easiest to half-do. Four places to edit:
 
 1. **Event metadata** — set `external: true` on the event in [AgentEvents](../src/core/agent-event.ts).
 2. **Webhook-ingest producer** — extend the tuple in [web-plugin.ts](../src/connectors/web/web-plugin.ts):
+
    ```ts
    this.ingestProducer = ctx.listenerRegistry.declareProducer({
      name: 'webhook-ingest',
      emits: ['task.requested', 'my.external.event'] as const,  // ← add
    })
    ```
+
 3. **Route type declaration** — matching tuple in [events.ts](../src/connectors/web/routes/events.ts):
+
    ```ts
    ingestProducer: ProducerHandle<readonly ['task.requested', 'my.external.event']>
    ```
+
 4. **Admin docs** — add an entry to `EXTERNAL_DOCS` in
    [AutomationWebhookSection.tsx](../ui/src/pages/AutomationWebhookSection.tsx)
    with `summary`, `fields`, `example`, and optional `notes`. The Webhook

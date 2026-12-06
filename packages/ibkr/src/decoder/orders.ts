@@ -332,7 +332,7 @@ function decodeOrderFromProto(orderId: number, cp: ContractProto, op: OrderProto
   if (op.dontUseAutoPriceForHedge !== undefined) order.dontUseAutoPriceForHedge = op.dontUseAutoPriceForHedge
   if (op.isOmsContainer !== undefined) order.isOmsContainer = op.isOmsContainer
   if (op.discretionaryUpToLimitPrice !== undefined) order.discretionaryUpToLimitPrice = op.discretionaryUpToLimitPrice
-  if (op.usePriceMgmtAlgo !== undefined) order.usePriceMgmtAlgo = op.usePriceMgmtAlgo !== 0 ? true : false
+  if (op.usePriceMgmtAlgo !== undefined) order.usePriceMgmtAlgo = op.usePriceMgmtAlgo === 0 ? false : true
   if (op.duration !== undefined) order.duration = op.duration
   if (op.postToAts !== undefined) order.postToAts = op.postToAts
   if (op.autoCancelParent !== undefined) order.autoCancelParent = op.autoCancelParent
@@ -353,7 +353,7 @@ function decodeOrderFromProto(orderId: number, cp: ContractProto, op: OrderProto
   if (op.filledQuantity !== undefined) order.filledQuantity = new Decimal(op.filledQuantity)
   if (op.refFuturesConId !== undefined) order.refFuturesConId = op.refFuturesConId
   if (op.shareholder !== undefined) order.shareholder = op.shareholder
-  if (op.routeMarketableToBbo !== undefined) order.routeMarketableToBbo = op.routeMarketableToBbo !== 0 ? true : false
+  if (op.routeMarketableToBbo !== undefined) order.routeMarketableToBbo = op.routeMarketableToBbo === 0 ? false : true
   if (op.parentPermId !== undefined) order.parentPermId = op.parentPermId
   if (op.postOnly !== undefined) order.postOnly = op.postOnly
   if (op.allowPreOpen !== undefined) order.allowPreOpen = op.allowPreOpen
@@ -361,7 +361,7 @@ function decodeOrderFromProto(orderId: number, cp: ContractProto, op: OrderProto
   if (op.deactivate !== undefined) order.deactivate = op.deactivate
   if (op.activeStartTime !== undefined) order.activeStartTime = op.activeStartTime
   if (op.activeStopTime !== undefined) order.activeStopTime = op.activeStopTime
-  if (op.seekPriceImprovement !== undefined) order.seekPriceImprovement = op.seekPriceImprovement !== 0 ? true : false
+  if (op.seekPriceImprovement !== undefined) order.seekPriceImprovement = op.seekPriceImprovement === 0 ? false : true
   if (op.whatIfType !== undefined) order.whatIfType = op.whatIfType
 
   return order
@@ -465,12 +465,12 @@ export function applyOrderHandlers(decoder: Decoder): void {
 
     const orderId = proto.orderId ?? UNSET_INTEGER
     const status = proto.status ?? ''
-    const filled = proto.filled !== undefined
-      ? new Decimal(proto.filled)
-      : UNSET_DECIMAL
-    const remaining = proto.remaining !== undefined
-      ? new Decimal(proto.remaining)
-      : UNSET_DECIMAL
+    const filled = proto.filled === undefined
+      ? UNSET_DECIMAL
+      : new Decimal(proto.filled)
+    const remaining = proto.remaining === undefined
+      ? UNSET_DECIMAL
+      : new Decimal(proto.remaining)
     const avgFillPrice = proto.avgFillPrice ?? UNSET_DOUBLE
     const permId = proto.permId ?? UNSET_INTEGER
     const parentId = proto.parentId ?? UNSET_INTEGER

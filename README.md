@@ -60,11 +60,10 @@ Automation has two layers in OpenAlice. They're worth separating because each ev
 - **Inbox** — workspace-to-user push channel. Agents call `inbox_push` from inside a workspace to surface a document (rendered live) plus a markdown comment in a dedicated tab; click the reply bar to jump back into the workspace and continue
 - **MCP server** — tool exposure for external agents
 
-### And More!
+### And More
 
 - **Multi-provider AI** — Claude (Agent SDK with OAuth or API key) or Vercel AI SDK (Anthropic, OpenAI, Google), switchable at runtime
 - **Evolution mode** — permission escalation that gives Alice full project access including Bash, enabling self-modification
-
 
 ## Architecture
 
@@ -416,7 +415,7 @@ All config lives in `data/config/` as JSON files with Zod validation. Missing fi
 **Trading** — Unified Trading Account (UTA) architecture. Each account in `accounts.json` becomes a UTA with its own broker connection, git history, and guard config. Broker-specific settings live in the `brokerConfig` field — each broker type declares its own schema and validates it internally.
 
 | File | Purpose |
-|------|---------|
+| ------ | --------- |
 | `engine.json` | Trading pairs, tick interval, timeframe |
 | `agent.json` | Max agent steps, evolution mode toggle, Claude Code tool permissions |
 | `ai-provider.json` | Active AI provider (`agent-sdk` or `vercel-ai-sdk`), login method, switchable at runtime |
@@ -433,7 +432,7 @@ All config lives in `data/config/` as JSON files with Zod validation. Missing fi
 Persona and heartbeat prompts use a **default + user override** pattern:
 
 | Default (git-tracked) | User override (gitignored) |
-|------------------------|---------------------------|
+| ------------------------ | --------------------------- |
 | `default/persona.default.md` | `data/brain/persona.md` |
 | `default/heartbeat.default.md` | `data/brain/heartbeat.md` |
 

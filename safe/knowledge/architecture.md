@@ -31,7 +31,7 @@ In prod (Docker), Vite is absent — Alice serves the pre-built UI from
 ## Trust boundaries
 
 | Caller → Callee | Trust assumption |
-|---|---|
+| --- | --- |
 | Browser → Vite | Vite is dev-mode only, exposes everything |
 | Browser → Alice (`:47331`) | **THIS is the auth boundary we care about** |
 | Alice → UTA (`127.0.0.1:47333`) | Today: full trust (same-host, same-user) |

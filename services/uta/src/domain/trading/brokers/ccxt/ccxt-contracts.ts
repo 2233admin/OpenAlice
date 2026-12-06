@@ -90,7 +90,7 @@ export function marketToContract(market: CcxtMarket, exchangeName: string): Cont
       params.lastTradeDateOrContractMonth =
         `${d.getUTCFullYear()}${String(d.getUTCMonth() + 1).padStart(2, '0')}${String(d.getUTCDate()).padStart(2, '0')}`
     }
-    params.multiplier = m.contractSize != null ? String(m.contractSize) : '1'
+    params.multiplier = m.contractSize == null ? '1' : String(m.contractSize)
   }
   if (secType === 'OPT' || secType === 'FOP') {
     if (m.strike != null) params.strike = m.strike

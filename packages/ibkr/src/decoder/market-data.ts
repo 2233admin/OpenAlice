@@ -288,7 +288,7 @@ export function applyMarketDataHandlers(decoder: Decoder): void {
     const reqId = proto.reqId ?? NO_VALID_ID
     const tickType = proto.tickType ?? UNSET_INTEGER
     const price = proto.price ?? UNSET_DOUBLE
-    const size = proto.size !== undefined ? new Decimal(proto.size) : UNSET_DECIMAL
+    const size = proto.size === undefined ? UNSET_DECIMAL : new Decimal(proto.size)
     const attrMask = proto.attrMask ?? UNSET_INTEGER
 
     const attrib = new TickAttrib()
@@ -324,7 +324,7 @@ export function applyMarketDataHandlers(decoder: Decoder): void {
 
     const reqId = proto.reqId ?? NO_VALID_ID
     const tickType = proto.tickType ?? UNSET_INTEGER
-    const size = proto.size !== undefined ? new Decimal(proto.size) : UNSET_DECIMAL
+    const size = proto.size === undefined ? UNSET_DECIMAL : new Decimal(proto.size)
 
     if (tickType !== TickTypeEnum.NOT_SET) {
       d.wrapper.tickSize(reqId, tickType, size)
@@ -420,7 +420,7 @@ export function applyMarketDataHandlers(decoder: Decoder): void {
     const proto = TickReqParamsProto.decode(buf)
 
     const reqId = proto.reqId ?? NO_VALID_ID
-    const minTick = proto.minTick !== undefined ? parseFloat(proto.minTick) : UNSET_DOUBLE
+    const minTick = proto.minTick === undefined ? UNSET_DOUBLE : parseFloat(proto.minTick)
     const bboExchange = proto.bboExchange ?? ''
     const snapshotPermissions = proto.snapshotPermissions ?? UNSET_INTEGER
 
@@ -441,7 +441,7 @@ export function applyMarketDataHandlers(decoder: Decoder): void {
     const operation = data.operation ?? UNSET_INTEGER
     const side = data.side ?? UNSET_INTEGER
     const price = data.price ?? UNSET_DOUBLE
-    const size = data.size !== undefined ? new Decimal(data.size) : UNSET_DECIMAL
+    const size = data.size === undefined ? UNSET_DECIMAL : new Decimal(data.size)
 
     d.wrapper.updateMktDepth(reqId, position, operation, side, price, size)
   })
@@ -461,7 +461,7 @@ export function applyMarketDataHandlers(decoder: Decoder): void {
     const operation = data.operation ?? UNSET_INTEGER
     const side = data.side ?? UNSET_INTEGER
     const price = data.price ?? UNSET_DOUBLE
-    const size = data.size !== undefined ? new Decimal(data.size) : UNSET_DECIMAL
+    const size = data.size === undefined ? UNSET_DECIMAL : new Decimal(data.size)
     const isSmartDepth = data.isSmartDepth ?? false
 
     d.wrapper.updateMktDepthL2(reqId, position, marketMaker, operation, side, price, size, isSmartDepth)

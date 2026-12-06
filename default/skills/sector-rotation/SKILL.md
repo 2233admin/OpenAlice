@@ -56,7 +56,7 @@ Tuesday"). Don't impose a layout; settle it with the user, then CRUD the series.
 Run this live; the tape moves daily. The shape to produce:
 
 | sector | long | mid | short | read |
-|---|---|---|---|---|
+| --- | --- | --- | --- | --- |
 | A | strong | strong | pulling back | buy-the-dip in an uptrend — not a top |
 | B | weak | turning up | surging | early rotation-in **if** breadth + news confirm; else a dead-cat bounce |
 | C | strong | rolling over | down | distribution — money leaving; a FROM end |

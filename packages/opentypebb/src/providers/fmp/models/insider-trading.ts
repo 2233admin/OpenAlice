@@ -88,7 +88,7 @@ export class FMPInsiderTradingFetcher extends Fetcher {
     const sorted = query.statistics
       ? [...data].sort((a, b) => {
           const yearDiff = Number(b.year ?? 0) - Number(a.year ?? 0)
-          return yearDiff !== 0 ? yearDiff : Number(b.quarter ?? 0) - Number(a.quarter ?? 0)
+          return yearDiff === 0 ? Number(b.quarter ?? 0) - Number(a.quarter ?? 0) : yearDiff
         })
       : [...data].sort((a, b) =>
           String(b.filingDate ?? '').localeCompare(String(a.filingDate ?? '')),

@@ -23,9 +23,11 @@ say what's wrong and how to fix it.
 1. **The backend must be running.** The MCP server is the live dev backend on
    `:47332`. If the `openalice` tools are NOT in your available toolset, stop
    and tell the developer to start it:
+
    ```
    pnpm dev      # Guardian spawns UTA + Alice (MCP on 47332) + Vite
    ```
+
    then reconnect the MCP server (`/mcp` in Claude Code) or restart the session.
 2. **You have the source.** This is the repo — read `src/tool/*.ts` (and
    `src/core/workspace-tool-center.ts` for workspace-scoped tools) to get the

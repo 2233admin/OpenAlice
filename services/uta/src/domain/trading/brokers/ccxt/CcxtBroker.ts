@@ -248,7 +248,7 @@ export class CcxtBroker implements IBroker<CcxtBrokerMeta> {
             } catch (err) {
               lastErr = err
               if (attempt < MAX_INIT_RETRIES) {
-                const delay = INIT_RETRY_BASE_MS * Math.pow(2, attempt - 1)
+                const delay = INIT_RETRY_BASE_MS * 2 ** (attempt - 1)
                 const msg = err instanceof Error ? err.message : String(err)
                 console.warn(`CcxtBroker[${accountId}]: fetchMarkets(${type}) attempt ${attempt}/${MAX_INIT_RETRIES} failed, retrying in ${delay}ms... (${msg.slice(0, 160)})`)
                 await new Promise(r => setTimeout(r, delay))
@@ -408,16 +408,16 @@ export class CcxtBroker implements IBroker<CcxtBrokerMeta> {
 
     // Use toFixed() to preserve Decimal precision across any scale.
     // toString() would emit scientific notation for small values.
-    let size: string | undefined = !order.totalQuantity.equals(UNSET_DECIMAL)
-      ? order.totalQuantity.toFixed()
-      : undefined
+    let size: string | undefined = order.totalQuantity.equals(UNSET_DECIMAL)
+      ? undefined
+      : order.totalQuantity.toFixed()
 
     // cashQty (notional) → size conversion
     if (!size && !order.cashQty.equals(UNSET_DECIMAL) && order.cashQty.gt(0)) {
       const ticker = await this.exchange.fetchTicker(ccxtSymbol)
-      const price = !order.lmtPrice.equals(UNSET_DECIMAL)
-        ? order.lmtPrice
-        : ticker.last != null ? new Decimal(ticker.last) : null
+      const price = order.lmtPrice.equals(UNSET_DECIMAL)
+        ? ticker.last == null ? null : new Decimal(ticker.last)
+        : order.lmtPrice
       if (!price || price.isZero()) {
         return { success: false, error: 'Cannot determine price for notional conversion' }
       }
@@ -872,8 +872,8 @@ export class CcxtBroker implements IBroker<CcxtBrokerMeta> {
         bid: String(ticker.bid ?? 0),
         ask: String(ticker.ask ?? 0),
         volume: String(ticker.baseVolume ?? 0),
-        high: ticker.high != null ? String(ticker.high) : undefined,
-        low: ticker.low != null ? String(ticker.low) : undefined,
+        high: ticker.high == null ? undefined : String(ticker.high),
+        low: ticker.low == null ? undefined : String(ticker.low),
         timestamp: new Date(ticker.timestamp ?? Date.now()),
       }
     } catch (err) {

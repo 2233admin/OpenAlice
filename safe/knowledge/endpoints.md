@@ -9,8 +9,9 @@ Source of truth: `src/webui/plugin.ts` and the route files it imports.
 ## Endpoints on Alice (`localhost:47331`)
 
 ### Public (no auth required after impl)
+
 | Method | Path | Purpose |
-|---|---|---|
+| --- | --- | --- |
 | `POST` | `/api/auth/login` | (PLANNED) accept admin token, set session cookie |
 | `POST` | `/api/auth/logout` | (PLANNED) invalidate current session |
 | `GET` | `/api/version` | build version + update check (harmless) |
@@ -20,15 +21,17 @@ Source of truth: `src/webui/plugin.ts` and the route files it imports.
 ### Authenticated (all of these should require valid session)
 
 #### Chat & sessions
+
 | Method | Path | Purpose |
-|---|---|---|
+| --- | --- | --- |
 | `GET/POST` | `/api/chat/*` | session-aware chat (multiple sub-routes) |
 | `GET/POST` | `/api/channels/*` | sub-channel SSE / subscriptions |
 | `GET` | `/api/media/:id` | attachment retrieval |
 
 #### Config (broker + AI + connectors)
+
 | Method | Path | Purpose |
-|---|---|---|
+| --- | --- | --- |
 | `GET` | `/api/config` | read merged config |
 | `PUT/POST` | `/api/config/*` | mutate config (AI provider, connectors) |
 | `GET` | `/api/trading/config` | UTA accounts list |
@@ -39,11 +42,12 @@ Source of truth: `src/webui/plugin.ts` and the route files it imports.
 | `GET` | `/api/trading/config/broker-presets` | preset catalog |
 
 #### Trading domain (BFF proxy → UTA)
+
 All of these are forwarded to UTA verbatim by `src/webui/routes/trading-proxy.ts`.
 On UTA they correspond to `services/uta/src/http/routes-trading.ts`.
 
 | Method | Path | Purpose |
-|---|---|---|
+| --- | --- | --- |
 | `GET` | `/api/trading/uta` | list registered UTAs |
 | `GET` | `/api/trading/equity` | aggregated USD equity |
 | `GET` | `/api/trading/contracts/search` | broker contract search |
@@ -80,8 +84,9 @@ On UTA they correspond to `services/uta/src/http/routes-trading.ts`.
 attack target** — it sends real orders to brokers.
 
 #### Simulator (BFF → UTA)
+
 | Method | Path | Purpose |
-|---|---|---|
+| --- | --- | --- |
 | `GET` | `/api/simulator/utas` | list MockBroker UTAs |
 | `GET` | `/api/simulator/uta/:id/state` | mock state snapshot |
 | `POST` | `/api/simulator/uta/:id/mark-price` | set mark price (matching) |
@@ -93,8 +98,9 @@ attack target** — it sends real orders to brokers.
 | `POST` | `/api/simulator/uta/:id/external-trade` | sim external order |
 
 #### Other workspace + infra
+
 | Method | Path | Purpose |
-|---|---|---|
+| --- | --- | --- |
 | `GET/POST` | `/api/workspaces/*` | workspace launcher (PTY, MCP) |
 | `GET/POST` | `/api/events/*` | event log + producer |
 | `GET` | `/api/topology` | listener registry inspection |
@@ -111,8 +117,9 @@ attack target** — it sends real orders to brokers.
 | `GET/POST` | `/api/market-data/*` | market data wrapper |
 
 #### MCP
+
 | Method | Path | Purpose |
-|---|---|---|
+| --- | --- | --- |
 | `*` | `/mcp` | global MCP server (full tool catalog) |
 | `*` | `/mcp/:wsId` | per-workspace MCP server |
 
@@ -131,7 +138,7 @@ UTA mounts:
 ## Health / probe endpoints
 
 | Path | Process | Auth needed? |
-|---|---|---|
+| --- | --- | --- |
 | `/api/version` | Alice | No (intentional — for update check) |
 | `/__uta/health` | UTA | No (intentional — Guardian polls this) |
 
